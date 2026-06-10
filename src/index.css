@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #080604;
+    color: #f5ede4;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-block bg-gradient-to-br from-gold to-gold-dark text-white font-cormorant tracking-widest uppercase text-[13px] px-9 py-4 rounded-sm transition-opacity duration-300 hover:opacity-90 cursor-pointer border-none;
+  }
+  .btn-ghost {
+    @apply inline-block bg-transparent border border-gold/50 text-gold font-cormorant tracking-widest uppercase text-[13px] px-9 py-4 rounded-sm transition-all duration-300 hover:bg-gold/10 cursor-pointer;
+  }
+  .eyebrow {
+    @apply font-cormorant text-[11px] tracking-[5px] text-gold uppercase mb-4;
+  }
+  .section-headline {
+    @apply font-playfair font-bold text-cream leading-tight;
+  }
+  .section-headline em {
+    @apply text-gold not-italic;
+  }
+  .nav-link {
+    @apply font-cormorant text-[13px] tracking-[2.5px] text-cream/80 uppercase transition-all duration-300 hover:text-gold border-b border-transparent hover:border-gold pb-0.5 bg-transparent border-t-0 border-l-0 border-r-0 cursor-pointer;
+  }
+  .nav-link.active {
+    @apply text-gold border-b border-gold;
+  }
+}
+
+@layer utilities {
+  .font-playfair { font-family: 'Playfair Display', Georgia, serif; }
+  .font-cormorant { font-family: 'Cormorant Garamond', Georgia, serif; }
+  .text-shadow-luxury {
+    text-shadow: 0 2px 40px rgba(196, 155, 120, 0.15);
+  }
+}
+
+/* Ticker animation */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+}
+
+/* Scroll pulse */
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50% { opacity: 0.3; transform: scaleY(0.5); }
+}
+.animate-scroll-pulse {
+  animation: scrollPulse 2s ease infinite;
+}
+
+/* Testimonial fade */
+@keyframes testiFade {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-testi-fade {
+  animation: testiFade 0.5s ease both;
+}
